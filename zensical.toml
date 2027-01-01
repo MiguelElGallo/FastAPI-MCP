@@ -1,0 +1,57 @@
+[project]
+site_name = "Stockroom"
+site_description = "Deploy a FastAPI service on Azure, sign in with Microsoft Entra ID and compare REST requests with MCP tool calls."
+site_url = "https://miguelelgallo.github.io/FastAPI-MCP/"
+repo_url = "https://github.com/MiguelElGallo/FastAPI-MCP"
+repo_name = "MiguelElGallo/FastAPI-MCP"
+extra_css = ["assets/stockroom.css"]
+extra_javascript = ["assets/chapters.js"]
+nav = [
+  { "Overview" = "index.md" },
+  { "Tutorial" = "tutorial/first-run.md" },
+  { "How-to guides" = [
+    { "Check the Entra registrations" = "how-to/portal.md" },
+    { "Inspect a token safely" = "how-to/inspect.md" },
+    { "Troubleshoot a run" = "how-to/troubleshoot.md" },
+    { "Check costs and clean up" = "how-to/cleanup.md" },
+    { "Plan a GitHub Actions deployment" = "how-to/actions.md" },
+  ] },
+  { "Reference" = [
+    { "REST and MCP" = "reference/interfaces.md" },
+    { "Configuration and commands" = "reference/configuration.md" },
+  ] },
+  { "Explanation" = [
+    { "How sign-in works" = "explanation/authentication.md" },
+    { "Why two client IDs?" = "explanation/authorization.md" },
+  ] },
+]
+
+[project.theme]
+variant = "modern"
+language = "en"
+features = [
+  "content.code.copy", "navigation.expand", "navigation.footer",
+  "navigation.path", "navigation.tabs", "navigation.top", "search.highlight",
+]
+logo = "assets/mark.svg"
+favicon = "assets/mark.svg"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "teal"
+accent = "blue"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "teal"
+accent = "blue"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+[project.validation]
+invalid_links = true
+invalid_link_anchors = true

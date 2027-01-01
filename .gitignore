@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local azd environments, credentials, capture scratch and build output
+.azure/
+.local/
+site/
+*.log
+*.zip
+*.pem
+*.key
+.DS_Store
+
+node_modules/

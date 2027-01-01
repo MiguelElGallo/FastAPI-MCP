@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Two ways to check the same stock</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f7fbfb;
+      --color-ink:     #102e3e;
+      --color-muted:   #4f5d75;
+      --color-accent:  #006d68;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 960px; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+
+@media (max-width: 760px) {body{padding:16px}.frame{min-width:0}}
+</style></head><body><main class="frame"><div class="eyebrow">Stockroom &nbsp; / &nbsp; 01 &nbsp; · &nbsp; FastAPI + Microsoft Entra ID</div><h1>Two ways to check the same stock</h1>
+<div class="diagram-container" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc" viewBox="0 0 960 476">
+<title id="architecture-title">Two ways to check the same stock</title><desc id="architecture-desc">A registered client gets a token from Entra and uses it with REST and MCP on one App Service instance.</desc>
+<defs><marker id="a006d68" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6Z" fill="#006d68"/></marker><marker id="a0062aa" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6Z" fill="#0062aa"/></marker><marker id="a465e70" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6Z" fill="#465e70"/></marker></defs>
+<rect width="960" height="476" fill="#f7fbfb"/><rect x="348" y="12" width="600" height="376" fill="none" stroke="#465e70" stroke-dasharray="5 5" rx="16"/><text x="648" y="44" text-anchor="middle" fill="#465e70" font-size="13" font-family="Geist Mono,monospace" font-weight="400">AZURE APP SERVICE   /   LINUX F1   /   ONE FASTAPI PROCESS</text>
+<line x1="104" y1="252" x2="104" y2="144" stroke="#0062aa" stroke-width="1.7"  marker-end="url(#a0062aa)"/>
+<line x1="144" y1="144" x2="144" y2="252" stroke="#006d68" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#a006d68)"/>
+<line x1="232" y1="300" x2="388" y2="300" stroke="#0062aa" stroke-width="1.7"  marker-end="url(#a0062aa)"/>
+<path d="M232 264 H300 Q308 264 308 256 V112 Q308 104 316 104 H388" fill="none" stroke="#0062aa" stroke-width="1.7" marker-end="url(#a0062aa)"/><line x1="596" y1="104" x2="692" y2="104" stroke="#0062aa" stroke-width="1.7"  marker-end="url(#a0062aa)"/>
+<path d="M596 276 H636 Q644 276 644 268 V132 Q644 124 652 124 H692" fill="none" stroke="#0062aa" stroke-width="1.7" marker-end="url(#a0062aa)"/> <line x1="800" y1="144" x2="800" y2="236" stroke="#006d68" stroke-width="1.7"  marker-end="url(#a006d68)"/>
+<rect x="46.4" y="190" width="35.2" height="14" fill="#f7fbfb"/>
+<text x="64" y="202" text-anchor="middle" fill="#0062aa" font-size="13" font-family="Geist Mono,monospace" font-weight="400">PKCE</text>
+<rect x="170" y="190" width="44" height="14" fill="#f7fbfb"/>
+<text x="192" y="202" text-anchor="middle" fill="#006d68" font-size="13" font-family="Geist Mono,monospace" font-weight="400">token</text>
+<rect x="281.6" y="278" width="52.800000000000004" height="14" fill="#f7fbfb"/>
+<text x="308" y="290" text-anchor="middle" fill="#0062aa" font-size="13" font-family="Geist Mono,monospace" font-weight="400">Bearer</text>
+<rect x="16" y="64" width="216" height="80" rx="12" stroke="#0062aa" stroke-width="1.5" fill="#ffffff"/>
+<text x="124" y="98" text-anchor="middle" fill="#0062aa" font-size="18" font-family="Geist,Arial,sans-serif" font-weight="500">Microsoft Entra ID</text>
+<text x="124" y="122" text-anchor="middle" fill="#465e70" font-size="13" font-family="Geist Mono,monospace" font-weight="400">Single tenant</text>
+<rect x="16" y="252" width="216" height="80" rx="12" stroke="#102e3e" stroke-width="1.5" fill="#ffffff"/>
+<text x="124" y="286" text-anchor="middle" fill="#102e3e" font-size="18" font-family="Geist,Arial,sans-serif" font-weight="500">Desktop client</text>
+<text x="124" y="310" text-anchor="middle" fill="#465e70" font-size="13" font-family="Geist Mono,monospace" font-weight="400">MSAL + FastMCP</text>
+<rect x="388" y="64" width="208" height="80" rx="12" stroke="#102e3e" stroke-width="1.5" fill="#ffffff"/>
+<text x="492" y="98" text-anchor="middle" fill="#102e3e" font-size="18" font-family="Geist,Arial,sans-serif" font-weight="500">REST</text>
+<text x="492" y="122" text-anchor="middle" fill="#465e70" font-size="13" font-family="Geist Mono,monospace" font-weight="400">HTTPBearer</text>
+<rect x="388" y="236" width="208" height="80" rx="12" stroke="#102e3e" stroke-width="1.5" fill="#ffffff"/>
+<text x="492" y="270" text-anchor="middle" fill="#102e3e" font-size="18" font-family="Geist,Arial,sans-serif" font-weight="500">MCP</text>
+<text x="492" y="294" text-anchor="middle" fill="#465e70" font-size="13" font-family="Geist Mono,monospace" font-weight="400">app.mcp(auth=…)</text>
+<rect x="692" y="64" width="216" height="80" rx="12" stroke="#006d68" stroke-width="1.5" fill="#e1f4ef"/>
+<text x="800" y="98" text-anchor="middle" fill="#006d68" font-size="18" font-family="Geist,Arial,sans-serif" font-weight="500">Access policy</text>
+<text x="800" y="122" text-anchor="middle" fill="#465e70" font-size="13" font-family="Geist Mono,monospace" font-weight="400">JWT + scopes</text>
+<rect x="692" y="236" width="216" height="80" rx="12" stroke="#006d68" stroke-width="1.5" fill="#e1f4ef"/>
+<text x="800" y="270" text-anchor="middle" fill="#006d68" font-size="18" font-family="Geist,Arial,sans-serif" font-weight="500">Stockroom</text>
+<text x="800" y="294" text-anchor="middle" fill="#465e70" font-size="13" font-family="Geist Mono,monospace" font-weight="400">14 × NB-01</text>
+<text x="480" y="436" text-anchor="middle" fill="#465e70" font-size="15" font-family="Geist,Arial,sans-serif" font-weight="500">Blue arrows carry requests. Green marks the token and the shared policy.</text>
+
+</svg></div></main></body></html>

@@ -1,0 +1,10 @@
+Stockroom   Planner   FastAPI + MCP
+Discovery   401 on /mcp   resource, tenant and scopes matched
+Entra ID    Browser sign-in   authorization code + PKCE
+Verified    ver 2.0   aud Stockroom   tid matched   azp planner
+Claims      scp Inventory.Read Inventory.Plan   expires in 4281s
+MCP tools   get_stock, plan_restock
+REST + MCP  NB-01   Field notebook   14 available
+MCP         stockroom://catalog   3 items   stock_check(NB-01)
+REST + MCP  Target 20   order 6   preview only
+Passed      One access token verified across both interfaces

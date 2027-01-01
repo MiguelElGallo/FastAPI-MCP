@@ -1,0 +1,67 @@
+name: Verify and publish docs
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stockroom-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Python and documentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+      - name: Install locked dependencies
+        run: |
+          uv sync --frozen --python 3.12
+          uv lock --check
+      - name: Check App Service dependencies
+        run: |
+          uv export --no-default-groups --no-emit-project --no-hashes --no-annotate --no-header --frozen > "$RUNNER_TEMP/requirements.txt"
+          diff -u api/requirements.txt "$RUNNER_TEMP/requirements.txt"
+      - name: Check formatting, lint and types
+        run: |
+          uv run --frozen ruff format --check api client tests scripts
+          uv run --frozen ruff check api client tests scripts
+          uv run --frozen ty check api client tests scripts
+      - name: Run tests
+        run: uv run --frozen pytest -q
+      - name: Build the documentation
+        run: uv run --frozen zensical build --clean --strict
+      - name: Upload the verified site
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+
+  pages:
+    name: Publish GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the verified site
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

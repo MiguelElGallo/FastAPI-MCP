@@ -1,0 +1,282 @@
+{
+  "narration": [
+    {
+      "scene": 1,
+      "start": 0,
+      "end": 1.8,
+      "text": "We have fourteen notebooks."
+    },
+    {
+      "scene": 1,
+      "start": 2.46,
+      "end": 4.7,
+      "text": "Can our assistant check the stock,"
+    },
+    {
+      "scene": 1,
+      "start": 5.16,
+      "end": 6.85,
+      "text": "and work out how many more we need?"
+    },
+    {
+      "scene": 2,
+      "start": 8.06,
+      "end": 11.22,
+      "text": "Start in a new Azure Developer CLI environment."
+    },
+    {
+      "scene": 2,
+      "start": 11.7,
+      "end": 15.85,
+      "text": "Choose your subscription and a region that offers the free App Service plan."
+    },
+    {
+      "scene": 3,
+      "start": 17,
+      "end": 18.7,
+      "text": "Run the setup script once."
+    },
+    {
+      "scene": 3,
+      "start": 19.1,
+      "end": 23.37,
+      "text": "It registers the API and two desktop clients in Microsoft Entra,"
+    },
+    {
+      "scene": 3,
+      "start": 23.69,
+      "end": 24.95,
+      "text": "without a client secret."
+    },
+    {
+      "scene": 4,
+      "start": 26.06,
+      "end": 27.62,
+      "text": "Now run A Z D up."
+    },
+    {
+      "scene": 4,
+      "start": 28.55,
+      "end": 30.96,
+      "text": "Bicep provisions the free Linux plan,"
+    },
+    {
+      "scene": 4,
+      "start": 31.33,
+      "end": 34.8,
+      "text": "and the same command deploys our Fast A P I app."
+    },
+    {
+      "scene": 5,
+      "start": 36.05,
+      "end": 37.48,
+      "text": "Start the Reader client."
+    },
+    {
+      "scene": 5,
+      "start": 37.94,
+      "end": 40.26,
+      "text": "The first request returns four oh one."
+    },
+    {
+      "scene": 5,
+      "start": 40.76,
+      "end": 44.88,
+      "text": "That challenge tells the client where to check the sign-in details."
+    },
+    {
+      "scene": 6,
+      "start": 46.08,
+      "end": 47.66,
+      "text": "Sign in through the browser."
+    },
+    {
+      "scene": 6,
+      "start": 48.2,
+      "end": 50.43,
+      "text": "The Microsoft authentication library"
+    },
+    {
+      "scene": 6,
+      "start": 50.65,
+      "end": 54.81,
+      "text": "exchanges a code for an access token, using P K C E."
+    },
+    {
+      "scene": 7,
+      "start": 56.02,
+      "end": 57.72,
+      "text": "Inspect the verified claims."
+    },
+    {
+      "scene": 7,
+      "start": 58.16,
+      "end": 60.2,
+      "text": "The audience identifies our API."
+    },
+    {
+      "scene": 7,
+      "start": 60.68,
+      "end": 62.2,
+      "text": "The scope allows reading."
+    },
+    {
+      "scene": 7,
+      "start": 62.79,
+      "end": 64.81,
+      "text": "The token itself stays hidden."
+    },
+    {
+      "scene": 8,
+      "start": 66.13,
+      "end": 68.78,
+      "text": "REST and M C P both return fourteen."
+    },
+    {
+      "scene": 8,
+      "start": 69.5,
+      "end": 71.27,
+      "text": "But Reader cannot plan an order."
+    },
+    {
+      "scene": 8,
+      "start": 71.76,
+      "end": 73.96,
+      "text": "Even a direct tool call fails."
+    },
+    {
+      "scene": 9,
+      "start": 75,
+      "end": 75.92,
+      "text": "Switch to Planner."
+    },
+    {
+      "scene": 9,
+      "start": 76.7,
+      "end": 80.36,
+      "text": "With permission to plan, a target of twenty gives us six."
+    },
+    {
+      "scene": 9,
+      "start": 81.03,
+      "end": 81.92,
+      "text": "Nothing is ordered."
+    },
+    {
+      "scene": 10,
+      "start": 83.7,
+      "end": 88.3,
+      "text": "You can also run the deployment from GitHub Actions with federated credentials."
+    }
+  ],
+  "extras": [
+    {
+      "scene": 1,
+      "start": 0,
+      "end": 4,
+      "text": "In this tutorial, we’ll deploy one Fast A P I application on Azure,"
+    },
+    {
+      "scene": 1,
+      "start": 4.4,
+      "end": 8.27,
+      "text": "and protect both its REST endpoints and its M C P tools"
+    },
+    {
+      "scene": 1,
+      "start": 8.5,
+      "end": 9.98,
+      "text": "with Microsoft Entra I D."
+    },
+    {
+      "scene": 2,
+      "start": 11.02,
+      "end": 13.8,
+      "text": "Open App registrations in the Microsoft Entra directory."
+    },
+    {
+      "scene": 2,
+      "start": 14.35,
+      "end": 15.35,
+      "text": "Search for Stockroom."
+    },
+    {
+      "scene": 2,
+      "start": 15.92,
+      "end": 19.94,
+      "text": "You’ll find the API and two clients, Reader and Planner."
+    },
+    {
+      "scene": 3,
+      "start": 21.03,
+      "end": 23.36,
+      "text": "Select the API, then Expose an API."
+    },
+    {
+      "scene": 3,
+      "start": 24.05,
+      "end": 26.03,
+      "text": "Here are the two delegated permissions."
+    },
+    {
+      "scene": 3,
+      "start": 26.5,
+      "end": 27.94,
+      "text": "One lets you read the inventory."
+    },
+    {
+      "scene": 3,
+      "start": 28.12,
+      "end": 29.8,
+      "text": "The other lets you preview a restock."
+    },
+    {
+      "scene": 4,
+      "start": 31.02,
+      "end": 34.29,
+      "text": "Open the Planner registration and look at API permissions."
+    },
+    {
+      "scene": 4,
+      "start": 34.55,
+      "end": 37.15,
+      "text": "Both are listed. Reader only needs the first one."
+    },
+    {
+      "scene": 4,
+      "start": 37.65,
+      "end": 39.92,
+      "text": "These are client permissions, not job titles."
+    },
+    {
+      "scene": 5,
+      "start": 41.1,
+      "end": 44.86,
+      "text": "In Authentication, the desktop client uses a localhost redirect."
+    },
+    {
+      "scene": 5,
+      "start": 45.59,
+      "end": 49.94,
+      "text": "That’s how the browser returns the authorization code to the running Python process."
+    },
+    {
+      "scene": 6,
+      "start": 51,
+      "end": 54.01,
+      "text": "The API verifies the signature and checks the tenant,"
+    },
+    {
+      "scene": 6,
+      "start": 54.34,
+      "end": 57.09,
+      "text": "the intended audience, and the calling application."
+    },
+    {
+      "scene": 6,
+      "start": 57.69,
+      "end": 60.9,
+      "text": "Only then does it return a safe summary of the claims."
+    }
+  ]
+}

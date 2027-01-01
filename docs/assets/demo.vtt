@@ -1,0 +1,139 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+In this tutorial, we’ll deploy one FastAPI application on Azure,
+
+00:00:04.400 --> 00:00:08.270
+and protect both its REST endpoints and its MCP tools
+
+00:00:08.500 --> 00:00:09.980
+with Microsoft Entra ID.
+
+00:00:10.500 --> 00:00:12.300
+We have fourteen notebooks.
+
+00:00:12.960 --> 00:00:15.200
+Can our assistant check the stock,
+
+00:00:15.660 --> 00:00:17.350
+and work out how many more we need?
+
+00:00:18.560 --> 00:00:21.720
+Start in a new Azure Developer CLI environment.
+
+00:00:22.200 --> 00:00:26.350
+Choose your subscription and a region that offers the free App Service plan.
+
+00:00:27.500 --> 00:00:29.200
+Run the setup script once.
+
+00:00:29.600 --> 00:00:33.870
+It registers the API and two desktop clients in Microsoft Entra,
+
+00:00:34.190 --> 00:00:35.450
+without a client secret.
+
+00:00:36.520 --> 00:00:39.300
+Open App registrations in the Microsoft Entra directory.
+
+00:00:39.850 --> 00:00:40.850
+Search for Stockroom.
+
+00:00:41.420 --> 00:00:45.440
+You’ll find the API and two clients, Reader and Planner.
+
+00:00:46.530 --> 00:00:48.860
+Select the API, then Expose an API.
+
+00:00:49.550 --> 00:00:51.530
+Here are the two delegated permissions.
+
+00:00:52.000 --> 00:00:53.440
+One lets you read the inventory.
+
+00:00:53.620 --> 00:00:55.300
+The other lets you preview a restock.
+
+00:00:56.520 --> 00:00:59.790
+Open the Planner registration and look at API permissions.
+
+00:01:00.050 --> 00:01:02.650
+Both are listed. Reader only needs the first one.
+
+00:01:03.150 --> 00:01:05.420
+These are client permissions, not job titles.
+
+00:01:06.600 --> 00:01:10.360
+In Authentication, the desktop client uses a localhost redirect.
+
+00:01:11.090 --> 00:01:15.440
+That’s how the browser returns the authorization code to the running Python process.
+
+00:01:16.560 --> 00:01:18.120
+Now run azd up.
+
+00:01:19.050 --> 00:01:21.460
+Bicep provisions the free Linux plan,
+
+00:01:21.830 --> 00:01:25.300
+and the same command deploys our FastAPI app.
+
+00:01:26.550 --> 00:01:27.980
+Start the Reader client.
+
+00:01:28.440 --> 00:01:30.760
+The first request returns 401.
+
+00:01:31.260 --> 00:01:35.380
+That challenge tells the client where to check the sign-in details.
+
+00:01:36.580 --> 00:01:38.160
+Sign in through the browser.
+
+00:01:38.700 --> 00:01:40.930
+The Microsoft authentication library
+
+00:01:41.150 --> 00:01:45.310
+exchanges a code for an access token, using PKCE.
+
+00:01:46.500 --> 00:01:49.510
+The API verifies the signature and checks the tenant,
+
+00:01:49.840 --> 00:01:52.590
+the intended audience, and the calling application.
+
+00:01:53.190 --> 00:01:56.400
+Only then does it return a safe summary of the claims.
+
+00:01:58.020 --> 00:01:59.720
+Inspect the verified claims.
+
+00:02:00.160 --> 00:02:02.200
+The audience identifies our API.
+
+00:02:02.680 --> 00:02:04.200
+The scope allows reading.
+
+00:02:04.790 --> 00:02:06.810
+The token itself stays hidden.
+
+00:02:08.130 --> 00:02:10.780
+REST and MCP both return fourteen.
+
+00:02:11.500 --> 00:02:13.270
+But Reader cannot plan an order.
+
+00:02:13.760 --> 00:02:15.960
+Even a direct tool call fails.
+
+00:02:17.000 --> 00:02:17.920
+Switch to Planner.
+
+00:02:18.700 --> 00:02:22.360
+With permission to plan, a target of twenty gives us six.
+
+00:02:23.030 --> 00:02:23.920
+Nothing is ordered.
+
+00:02:25.700 --> 00:02:30.300
+You can also run the deployment from GitHub Actions with federated credentials.
