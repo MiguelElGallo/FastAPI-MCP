@@ -8,7 +8,10 @@ extra_css = ["assets/stockroom.css"]
 extra_javascript = ["assets/chapters.js"]
 nav = [
   { "Overview" = "index.md" },
-  { "Tutorial" = "tutorial/first-run.md" },
+  { "Tutorials" = [
+    { "Deploy and sign in" = "tutorial/first-run.md" },
+    { "Step-by-step video" = "tutorial/walkthrough.md" },
+  ] },
   { "How-to guides" = [
     { "Check the Entra registrations" = "how-to/portal.md" },
     { "Inspect a token safely" = "how-to/inspect.md" },

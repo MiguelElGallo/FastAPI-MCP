@@ -1,4 +1,31 @@
-# Rebuild the Stockroom walkthrough
+# Rebuild the Stockroom videos
+
+## Step-by-step tutorial · 7 minutes 30 seconds
+
+[Watch the extended cut](https://miguelelgallo.github.io/FastAPI-MCP/tutorial/walkthrough/) or open the [chaptered MP4](../docs/assets/walkthrough.mp4). The short demo has its own independent timeline below.
+
+Run these commands from `video/` on macOS with Node.js 24, npm and FFmpeg with libx264. The cut uses Avenir Next and Menlo. Recheck all proofs if those fonts change.
+
+```bash
+npm ci
+export TMPDIR="$(mktemp -d)"
+node walkthrough/captions.mjs --check
+node walkthrough/render.mjs --proof
+node walkthrough/render.mjs
+```
+
+The proof pass writes JPEGs under `$TMPDIR/proof/`. The final pass writes a poster and a 1920 × 1080 MP4 with AAC narration, 13 chapter markers and an optional English subtitle track. Keep the WebVTT sidecar for the web player. The render reads the chapter buttons from [the tutorial](../docs/tutorial/walkthrough.md). Rebuild captions before rendering after any audio edit.
+
+### Editing and evidence
+
+- `walkthrough/render.mjs` defines the cuts and focus areas in seconds. Five sections each contain five 18-second steps.
+- `walkthrough/audio/` contains five edited 90-second English voice tracks generated with OpenAI Sound. `cues.json` holds the script. `captions.mjs` aligns the text to pauses and restores written commands and identifiers.
+- `walkthrough/portal/`, `source/` and `../docs/assets/entra/` contain real, cropped UI captures. We opened the authorized scopes for both clients without changing any grants. A separate diagnostic sign-in requested account selection so we could show the browser prompt. Normal runs can reuse an existing session.
+- `walkthrough/terminal/` contains screenshots from a Bash pseudo-terminal displayed in xterm.js. The Python excerpts come from this repository. Screens headed by a command show the command to run. The `cat` lines display recorded output, including the first successful preview and deployment. The log filenames are editorial and do not need to exist on your machine.
+- We repeated local setup and checked the existing group after deployment, so the group check in the film returns true. Start a new environment only after checking that its group is unused.
+- The session response comes from a separate Reader run. Remaining token lifetimes vary. IDs have an additional mask. The private code exchange is illustrated. The cleanup commands are instructions, and the GitHub Actions release path is optional.
+
+## Short demo · 2 minutes 33 seconds
 
 The [finished movie](../docs/assets/demo.mp4) is 153 seconds long. Open [the site](https://miguelelgallo.github.io/FastAPI-MCP/#demo) for English captions and chapter controls.
 

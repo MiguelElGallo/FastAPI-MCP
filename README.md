@@ -1,6 +1,6 @@
 # Stockroom · FastAPI, MCP and Microsoft Entra ID
 
-[Documentation](https://miguelelgallo.github.io/FastAPI-MCP/) · [Watch the video](https://miguelelgallo.github.io/FastAPI-MCP/#demo) · [Deploy the sample](https://miguelelgallo.github.io/FastAPI-MCP/tutorial/first-run/) · [Sign-in diagrams](https://miguelelgallo.github.io/FastAPI-MCP/explanation/authentication/)
+[Documentation](https://miguelelgallo.github.io/FastAPI-MCP/) · [Short demo](https://miguelelgallo.github.io/FastAPI-MCP/#demo) · [Step-by-step video](https://miguelelgallo.github.io/FastAPI-MCP/tutorial/walkthrough/) · [Deploy the sample](https://miguelelgallo.github.io/FastAPI-MCP/tutorial/first-run/) · [Sign-in diagrams](https://miguelelgallo.github.io/FastAPI-MCP/explanation/authentication/)
 
 There are 14 field notebooks on the shelf. You need 20. Stockroom shows how one Python service answers that question through REST and the Model Context Protocol (MCP), using a single Microsoft Entra access token per client run.
 
