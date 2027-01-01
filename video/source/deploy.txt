@@ -1,0 +1,9 @@
+Provisioning and deploying (azd up)
+api: Packaging
+Validating deployment
+(✓) Done: Resource group: rg-stockroom27 (815ms)
+(✓) Done: App Service plan: plan-… (10.701s)
+(✓) Done: App Service: stockroom-… (33.295s)
+api: Deploying (Uploading deployment package)
+api: Done [1m33s]
+SUCCESS: Your application was provisioned and deployed to Azure in 2 minutes 38 seconds.

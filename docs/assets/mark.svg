@@ -1,0 +1,6 @@
+<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stockroom">
+  <rect x="1" y="1" width="46" height="46" rx="11" fill="#006d68"/>
+  <path fill="#fff" d="M10 12h7v24h-7zm10 0h7v24h-7z"/>
+  <path fill="#92dfff" d="m28 13 7-2 6 23-7 2z"/>
+  <path stroke="#006d68" stroke-width="2" d="M11 18h5m5 0h5"/>
+</svg>

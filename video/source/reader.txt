@@ -1,0 +1,10 @@
+Stockroom   Reader   FastAPI + MCP
+Discovery   401 on /mcp   resource, tenant and scopes matched
+Entra ID    Browser sign-in   authorization code + PKCE
+Verified    ver 2.0   aud Stockroom   tid matched   azp reader
+Claims      scp Inventory.Read   expires in 4451s
+MCP tools   get_stock
+REST + MCP  NB-01   Field notebook   14 available
+MCP         stockroom://catalog   3 items   stock_check(NB-01)
+Read only   REST 403   plan_restock hidden and direct MCP call denied
+Passed      One access token verified across both interfaces
