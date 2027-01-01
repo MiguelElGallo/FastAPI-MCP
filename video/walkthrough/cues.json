@@ -1,0 +1,387 @@
+[
+  [
+    {
+      "start": 0.46,
+      "end": 7.45,
+      "text": "Can the same account see fourteen notebooks, yet get a different answer when it asks for six more?"
+    },
+    {
+      "start": 7.76,
+      "end": 12.09,
+      "text": "Let's deploy Stockroom with Fast A P I and Microsoft Entra,"
+    },
+    {
+      "start": 12.4,
+      "end": 17.12,
+      "text": "then follow one access token through both REST and M C P."
+    },
+    {
+      "start": 18.46,
+      "end": 25.69,
+      "text": "Start on the project page. Copy the clone command, open a terminal, and change into the repository."
+    },
+    {
+      "start": 26,
+      "end": 31.18,
+      "text": "Use Python three point twelve. Run U V sync with the frozen flag"
+    },
+    {
+      "start": 31.49,
+      "end": 35.12,
+      "text": "to install the versions recorded in the lock file."
+    },
+    {
+      "start": 36.46,
+      "end": 42.12,
+      "text": "You'll need two command line tools. Sign in to Azure with A Z login."
+    },
+    {
+      "start": 42.43,
+      "end": 47.15,
+      "text": "Then use A Z D auth login for the Azure Developer CLI."
+    },
+    {
+      "start": 47.46,
+      "end": 53.12,
+      "text": "Choose the same account and directory both times, and keep the sign-in screens private."
+    },
+    {
+      "start": 54.46,
+      "end": 59.19,
+      "text": "Set the shell variable SUB to the subscription you intend to use."
+    },
+    {
+      "start": 59.5,
+      "end": 65.53,
+      "text": "Check its name and status with account show, then look for the proposed resource group."
+    },
+    {
+      "start": 65.84,
+      "end": 71.12,
+      "text": "For a new deployment, choose a fresh name if that group already exists."
+    },
+    {
+      "start": 72.46,
+      "end": 78.5,
+      "text": "Create an environment with A Z D env new. Pass your subscription and location explicitly."
+    },
+    {
+      "start": 78.81,
+      "end": 84.84,
+      "text": "Here we're using Sweden Central. The environment name becomes part of the resource group name."
+    },
+    {
+      "start": 85.15,
+      "end": 89.12,
+      "text": "Check which environment is active before you create the registrations."
+    }
+  ],
+  [
+    {
+      "start": 0.46,
+      "end": 6.64,
+      "text": "Run the identity setup command from the project root. Pass the same subscription as before."
+    },
+    {
+      "start": 6.95,
+      "end": 13.14,
+      "text": "The script checks your directory, then registers one A P I and two desktop clients."
+    },
+    {
+      "start": 13.45,
+      "end": 17.12,
+      "text": "It saves their identifiers locally for deployment and cleanup."
+    },
+    {
+      "start": 18.46,
+      "end": 25.3,
+      "text": "Let's check what the script created. In Microsoft Entra, open App registrations and choose All applications."
+    },
+    {
+      "start": 25.61,
+      "end": 30.3,
+      "text": "Search for Stockroom. Match the environment name in all three rows."
+    },
+    {
+      "start": 30.61,
+      "end": 35.12,
+      "text": "Start with the registration whose name ends in A P I."
+    },
+    {
+      "start": 36.46,
+      "end": 44.98,
+      "text": "Choose Expose an A P I. The application I D URI identifies this resource when the client asks for a scope."
+    },
+    {
+      "start": 45.29,
+      "end": 49.91,
+      "text": "Look for two enabled entries. Inventory dot Read allows stock queries."
+    },
+    {
+      "start": 50.22,
+      "end": 53.12,
+      "text": "Inventory dot Plan allows a restock preview."
+    },
+    {
+      "start": 54.46,
+      "end": 60.04,
+      "text": "Now check the authorized clients. Reader gets permission to read. Planner gets both."
+    },
+    {
+      "start": 60.35,
+      "end": 64.41,
+      "text": "Open each desktop registration and select A P I permissions."
+    },
+    {
+      "start": 64.72,
+      "end": 71.12,
+      "text": "Compare the delegated permissions with the grants you just saw on the A P I side."
+    },
+    {
+      "start": 72.46,
+      "end": 78.82,
+      "text": "Under Authentication, look at the mobile and desktop platform. The redirect points to local host."
+    },
+    {
+      "start": 79.13,
+      "end": 83.97,
+      "text": "The Python client listens on a temporary port on your own machine."
+    },
+    {
+      "start": 84.28,
+      "end": 89.12,
+      "text": "This lets the browser return an authorization code without a client secret."
+    }
+  ],
+  [
+    {
+      "start": 0.46,
+      "end": 7.85,
+      "text": "Before deploying, open Azure dot YAML. The service points to the Python code in the A P I directory."
+    },
+    {
+      "start": 8.16,
+      "end": 11.23,
+      "text": "Follow the infrastructure path to the Bicep files."
+    },
+    {
+      "start": 11.54,
+      "end": 17.12,
+      "text": "The web template requests the free Linux plan, F one, with a single worker."
+    },
+    {
+      "start": 18.46,
+      "end": 23.14,
+      "text": "Check that free capacity is available and review any separately billed services."
+    },
+    {
+      "start": 23.45,
+      "end": 28.67,
+      "text": "Use the provision preview to inspect the proposed resources. Expect a dedicated group,"
+    },
+    {
+      "start": 28.98,
+      "end": 35.12,
+      "text": "an App Service plan, and a web app. Stop if the plan would cost money."
+    },
+    {
+      "start": 36.46,
+      "end": 42.99,
+      "text": "Now run A Z D up. Here's the log from our first deployment, with identifiers hidden."
+    },
+    {
+      "start": 43.3,
+      "end": 47.24,
+      "text": "The CLI compresses the application while it prepares the infrastructure."
+    },
+    {
+      "start": 47.55,
+      "end": 53.12,
+      "text": "Watch for validation, followed by the group, the plan, and the web app."
+    },
+    {
+      "start": 54.46,
+      "end": 60.76,
+      "text": "Next, the CLI uploads the package. App Service builds the Python environment and starts the worker."
+    },
+    {
+      "start": 61.07,
+      "end": 67.21,
+      "text": "A Z D then retrieves the endpoint. This run took two minutes and thirty eight seconds."
+    },
+    {
+      "start": 67.52,
+      "end": 71.12,
+      "text": "In Azure, confirm the region and the free tier."
+    },
+    {
+      "start": 72.46,
+      "end": 79.28,
+      "text": "Read the public address from the environment, and request the health endpoint. We get a successful response."
+    },
+    {
+      "start": 79.59,
+      "end": 84.39,
+      "text": "Now request the notebook count without credentials. That returns four oh one."
+    },
+    {
+      "start": 84.7,
+      "end": 89.12,
+      "text": "The worker is running, and the inventory route requires a token."
+    }
+  ],
+  [
+    {
+      "start": 0.46,
+      "end": 9.7,
+      "text": "Run the Python client with the Reader profile. It starts by checking the server, then sends an anonymous request to M C P."
+    },
+    {
+      "start": 10.01,
+      "end": 13.98,
+      "text": "Look at the bearer challenge. It names the read scope"
+    },
+    {
+      "start": 14.29,
+      "end": 17.12,
+      "text": "and points to the protected resource metadata."
+    },
+    {
+      "start": 18.46,
+      "end": 22.96,
+      "text": "The client builds the expected metadata address from its configuration."
+    },
+    {
+      "start": 23.27,
+      "end": 28.82,
+      "text": "It checks the resource URL, the tenant authority and both supported scopes."
+    },
+    {
+      "start": 29.13,
+      "end": 35.12,
+      "text": "If the server points somewhere unexpected, the client stops before opening your browser."
+    },
+    {
+      "start": 36.46,
+      "end": 45.02,
+      "text": "Follow the sign in function in the client. It creates a public client application with the Reader I D and the tenant authority."
+    },
+    {
+      "start": 45.33,
+      "end": 49.78,
+      "text": "The scope combines the A P I identifier with Inventory dot Read."
+    },
+    {
+      "start": 50.09,
+      "end": 53.12,
+      "text": "The Microsoft authentication library now opens the browser."
+    },
+    {
+      "start": 54.46,
+      "end": 61.67,
+      "text": "This is the authorization code flow with P K C E. The library keeps a random verifier and sends a challenge."
+    },
+    {
+      "start": 61.98,
+      "end": 66.56,
+      "text": "After sign in, the browser returns a short lived code to local host."
+    },
+    {
+      "start": 66.87,
+      "end": 71.12,
+      "text": "The library checks state, then sends the code and verifier to Entra."
+    },
+    {
+      "start": 72.46,
+      "end": 77.18,
+      "text": "Entra checks the verifier against the challenge and issues an access token."
+    },
+    {
+      "start": 77.49,
+      "end": 84.47,
+      "text": "The client keeps the token in memory and sends it as a bearer credential to the session endpoint."
+    },
+    {
+      "start": 84.78,
+      "end": 89.12,
+      "text": "It uses the same token for the M C P connection."
+    }
+  ],
+  [
+    {
+      "start": 0.46,
+      "end": 6.13,
+      "text": "Now we're on the server. The verifier checks the signature using Microsoft's public keys."
+    },
+    {
+      "start": 6.44,
+      "end": 11.9,
+      "text": "It checks the issuer, audience and expiration. Stockroom also requires the expected tenant,"
+    },
+    {
+      "start": 12.21,
+      "end": 17.12,
+      "text": "an allowed client, a signed in user and the delegated read permission."
+    },
+    {
+      "start": 18.46,
+      "end": 26.26,
+      "text": "The session endpoint returns only selected fields. The client checks the masked identifiers, version, permissions and remaining lifetime."
+    },
+    {
+      "start": 26.57,
+      "end": 29.9,
+      "text": "The A P I makes the security decision."
+    },
+    {
+      "start": 30.21,
+      "end": 35.12,
+      "text": "The client checks that the verified summary matches the profile we chose."
+    },
+    {
+      "start": 36.46,
+      "end": 41.86,
+      "text": "Back in the Reader run, both interfaces report fourteen notebooks. Look at the tool list."
+    },
+    {
+      "start": 42.17,
+      "end": 47.08,
+      "text": "Only the stock lookup appears. A direct call to the planning tool also fails,"
+    },
+    {
+      "start": 47.39,
+      "end": 53.12,
+      "text": "and the REST endpoint returns four oh three. Our token is valid, but permission is missing."
+    },
+    {
+      "start": 54.46,
+      "end": 61.19,
+      "text": "Repeat the command as Planner using the same account. This time, look for both scopes and both tools."
+    },
+    {
+      "start": 61.5,
+      "end": 65.82,
+      "text": "The server checks the calling application as well as the planning permission."
+    },
+    {
+      "start": 66.13,
+      "end": 71.12,
+      "text": "With a target of twenty, both interfaces propose six. No order is placed."
+    },
+    {
+      "start": 72.46,
+      "end": 80.94,
+      "text": "Run the tests locally to check invalid tokens. To remove the lab, review the group, then use A Z D down."
+    },
+    {
+      "start": 81.25,
+      "end": 84.39,
+      "text": "Remove the registrations separately with the identity script."
+    },
+    {
+      "start": 84.7,
+      "end": 89.12,
+      "text": "For automated releases, the guide covers GitHub Actions with federated credentials."
+    }
+  ]
+]

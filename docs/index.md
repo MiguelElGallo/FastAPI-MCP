@@ -15,7 +15,7 @@ hide:
 How many notebooks are on the shelf? Ask a REST endpoint and a Model Context Protocol (MCP) tool with the same access token. Switch client profiles to see who can plan a restock.
 
 [Deploy the sample](tutorial/first-run.md){ .lab-cta }
-[See the sign-in flow](explanation/authentication.md){ .lab-secondary }
+[Watch the full tutorial](tutorial/walkthrough.md){ .lab-secondary }
 
 </div>
 <fieldset class="lab-sample">
@@ -38,7 +38,7 @@ How many notebooks are on the shelf? Ask a REST endpoint and a Model Context Pro
 </fieldset>
 </div>
 
-## Watch the deployment { #demo }
+## Watch the short demo { #demo }
 
 <div class="lab-film">
   <video id="walkthrough" controls playsinline preload="metadata" width="1920" height="1080" poster="assets/demo.jpg" aria-label="Deploy and test Stockroom with Microsoft Entra ID">
@@ -46,7 +46,7 @@ How many notebooks are on the shelf? Ask a REST endpoint and a Model Context Pro
     <track src="assets/demo.vtt" kind="captions" label="English" srclang="en">
   </video>
   <div class="lab-chapters" aria-label="Video chapters">
-    <strong>English tutorial · 2 min 33 s</strong>
+    <strong>English overview · 2 min 33 s</strong>
     <button type="button" data-start="0"><span>00:00</span> What you’ll build</button>
     <button type="button" data-start="18"><span>00:18</span> Set up the environment</button>
     <button type="button" data-start="36"><span>00:36</span> Inspect Entra registrations</button>
@@ -58,7 +58,7 @@ How many notebooks are on the shelf? Ask a REST endpoint and a Model Context Pro
   </div>
 </div>
 
-[Open the video](assets/demo.mp4) · [Check the Entra screens](how-to/portal.md) · [Follow the written tutorial](tutorial/first-run.md)
+[Watch the step-by-step video](tutorial/walkthrough.md) · [Open the short MP4](assets/demo.mp4) · [Check the Entra screens](how-to/portal.md) · [See the sign-in flow](explanation/authentication.md)
 
 ## What would you like to do?
 
