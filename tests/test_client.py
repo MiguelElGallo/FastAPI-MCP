@@ -1,6 +1,7 @@
 """Use the real CLI workflow against a live loopback FastAPI app, without Azure."""
 
 import json
+from functools import partial
 from unittest.mock import Mock
 
 import httpx2
@@ -8,8 +9,10 @@ import pytest
 from conftest import CONFIG, issue
 from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey
 
+from api.stockroom import Settings as AppSettings
+from api.stockroom import create_app
 from client import identity
-from client.__main__ import mcp_http, run, show_session
+from client.__main__ import main, mcp_http, run, show_session
 from client.identity import PLAN, READ, DemoError, Profile, Settings, discover, load_settings, sign_in
 
 ENV = {
@@ -26,6 +29,57 @@ def configured(monkeypatch: pytest.MonkeyPatch) -> Settings:
     for key, value in ENV.items():
         monkeypatch.setenv(key, value)
     return load_settings("reader")
+
+
+def test_anonymous_mode_excludes_sign_in(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("sys.argv", ["client", "--check", "--profile", "reader"])
+    with pytest.raises(SystemExit) as exc:
+        main()
+    assert exc.value.code == 2
+
+
+@pytest.mark.usefixtures("configured")
+@pytest.mark.parametrize(
+    ("path", "response", "expected"),
+    [
+        (None, None, "Passed"),
+        ("/health", httpx2.Response(202, json={"status": "ok"}), "Expected HTTP 200"),
+        ("/health", httpx2.Response(200, json={"status": "private"}), "Expected HTTP 200"),
+        ("/health", httpx2.Response(200, html="<html>private</html>"), "Expected HTTP 200 and status ok from /health."),
+        ("/health", httpx2.Response(200, content=b"\xffprivate"), "Expected HTTP 200 and status ok from /health."),
+        ("/api/stock/NB-01", httpx2.Response(200, text="private"), "Expected HTTP 401"),
+        ("/mcp", httpx2.Response(401), "Unexpected MCP challenge"),
+        ("/.well-known/oauth-protected-resource/mcp", httpx2.Response(200, json={}), "MCP metadata does not match"),
+    ],
+)
+def test_anonymous_check(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    path: str | None,
+    response: httpx2.Response | None,
+    expected: str,
+) -> None:
+    """Run the CLI against the ASGI app, optionally changing one response."""
+    app = httpx2.ASGITransport(app=create_app(AppSettings.from_env()))
+    msal_app = Mock()
+
+    async def handle(request: httpx2.Request) -> httpx2.Response:
+        assert "Authorization" not in request.headers
+        if request.url.path == path and response is not None:
+            return response
+        return await app.handle_async_request(request)
+
+    monkeypatch.setattr("sys.argv", ["client", "--check"])
+    monkeypatch.setattr("logging.disable", Mock())
+    monkeypatch.setattr(identity.msal, "PublicClientApplication", msal_app)
+    monkeypatch.setattr(httpx2, "AsyncClient", partial(httpx2.AsyncClient, transport=httpx2.MockTransport(handle)))
+    assert main() == (0 if path is None else 1)
+    msal_app.assert_not_called()
+    output = capsys.readouterr().out
+    assert expected in output
+    if path is None:
+        assert all(text in output for text in ("200 on /health", "401 on /api/stock/NB-01", "401 on /mcp"))
+    assert all(value not in output for value in ("private", *ENV.values()))
 
 
 @pytest.mark.usefixtures("configured")

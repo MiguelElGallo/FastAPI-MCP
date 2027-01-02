@@ -32,9 +32,12 @@ SUB='<subscription-id>'
 azd env new stockroom --subscription "$SUB" --location swedencentral
 uv run python scripts/identity.py setup --subscription "$SUB"
 azd up
+uv run python -m client --check
 uv run python -m client --profile reader
 uv run python -m client --profile planner
 ```
+
+The app and its deployment endpoint require TLS 1.3. The `--check` command verifies health, anonymous stock denial and MCP discovery before sign-in. [Check both TLS endpoints](docs/how-to/tls.md) with OpenSSL 3.5 or later to see the negotiated key exchange and verify TLS 1.2 rejection.
 
 Use the same account for both browser sign-ins. The [desktop client](client/) uses MSAL with PKCE and shows a [verified claim summary](docs/how-to/inspect.md) without printing the access token. Each profile selects a public client registration. Real purchasing applications also need server-side user entitlements.
 

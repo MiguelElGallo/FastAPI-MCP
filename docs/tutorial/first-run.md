@@ -52,15 +52,13 @@ You can [check all three registrations in the Azure portal](../how-to/portal.md)
 azd up
 ```
 
-The Azure Developer CLI packages the Python service, applies the Bicep template and deploys the app. Wait for it to finish. Check the public health endpoint, then ask for the stock count without signing in.
+The Azure Developer CLI packages the Python service, applies the Bicep template and deploys the app. The app and its deployment endpoint require TLS 1.3. Wait for deployment to finish, then check both interfaces without signing in.
 
 ```bash
-ORIGIN="$(azd env get-value FASTAPI_PUBLIC_URL)"
-curl -fsS "$ORIGIN/health"
-curl -i "$ORIGIN/api/stock/NB-01"
+uv run python -m client --check
 ```
 
-Expect `{"status":"ok"}` and then **401 Unauthorized**. The first call can take longer while the free worker starts. The 401 tells you the inventory route requires a token.
+Expect **200** for health, **401 Unauthorized** for stock and MCP, and a successful metadata check. The first call can take longer while the free worker starts. If the connection fails before you see a status code, [check the TLS handshake](../how-to/tls.md).
 
 ## 4. Count notebooks as Reader
 

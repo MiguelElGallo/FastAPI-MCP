@@ -14,7 +14,9 @@ Start with the last successful step in your terminal. Keep access tokens, accoun
 
 ## Check the public endpoints
 
-Run this from the repository root. The commands send no credentials.
+Run `uv run python -m client --check` from the repository root for a summary without sign-in. If the connection fails before HTTP, [check TLS on the app and deployment host](tls.md). Both require TLS 1.3. Check older clients and any proxy between your workstation and Azure.
+
+To see the individual responses, use a TLS 1.3 capable curl. The commands send no credentials.
 
 ```bash
 ORIGIN="$(azd env get-value FASTAPI_PUBLIC_URL)"

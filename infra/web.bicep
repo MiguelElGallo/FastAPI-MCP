@@ -31,8 +31,9 @@ resource app 'Microsoft.Web/sites@2024-11-01' = {
     siteConfig: {
       linuxFxVersion: 'PYTHON|3.12'
       appCommandLine: 'python -m uvicorn main:app --host 0.0.0.0 --port 8000 --workers 1 --no-access-log'
-      minTlsVersion: '1.2'
-      scmMinTlsVersion: '1.2'
+      // App Service negotiates the key exchange separately on each TLS 1.3 connection.
+      minTlsVersion: '1.3'
+      scmMinTlsVersion: '1.3'
       ftpsState: 'Disabled'
       alwaysOn: false
     }

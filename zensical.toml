@@ -15,6 +15,7 @@ nav = [
   { "How-to guides" = [
     { "Check the Entra registrations" = "how-to/portal.md" },
     { "Inspect a token safely" = "how-to/inspect.md" },
+    { "Check TLS and key exchange" = "how-to/tls.md" },
     { "Troubleshoot a run" = "how-to/troubleshoot.md" },
     { "Check costs and clean up" = "how-to/cleanup.md" },
     { "Plan a GitHub Actions deployment" = "how-to/actions.md" },

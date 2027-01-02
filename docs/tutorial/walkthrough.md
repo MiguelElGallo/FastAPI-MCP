@@ -70,13 +70,13 @@ azd up
 
 ## Check the deployment and sign in
 
+The video uses curl. The current desktop client can check the same endpoints and validate MCP discovery in one command. Both the app and deployment host now [require TLS 1.3](../how-to/tls.md).
+
 ```bash
-ORIGIN="$(azd env get-value FASTAPI_PUBLIC_URL)"
-curl -fsS "$ORIGIN/health"
-curl -i "$ORIGIN/api/stock/NB-01"
+uv run python -m client --check
 ```
 
-Expect `{"status":"ok"}` from the health check and **401 Unauthorized** from the protected stock route. Run each profile in turn, using the same account.
+Expect **200** for health and **401 Unauthorized** from the protected stock and MCP endpoints. Run each profile in turn, using the same account.
 
 ```bash
 uv run python -m client --profile reader
