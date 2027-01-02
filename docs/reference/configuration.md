@@ -36,6 +36,8 @@ The identity script keeps a local record in `.azure/<environment>/stockroom-iden
 | `uv run python scripts/identity.py setup --subscription <id>` | Set up registrations, scopes and client permissions |
 | `azd up` | Package the API, provision infrastructure and deploy |
 | `azd deploy api` | Redeploy application code to an existing site |
+| `uv run python -m client --check` | Verify health, anonymous stock denial, MCP challenge and discovery without signing in |
+| `uv run python scripts/check_tls.py "$ORIGIN"` | [Check TLS 1.3, the negotiated group and TLS 1.2 rejection](../how-to/tls.md) on the app and SCM |
 | `uv run python -m client --profile reader` | Test inventory access and the expected planning denial |
 | `uv run python -m client --profile planner` | Test inventory and the planning preview |
 | `azd down` | Remove the environment's Azure resources |

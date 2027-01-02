@@ -1,4 +1,4 @@
-"""Run with python -m client [--profile reader|planner]."""
+"""Run with python -m client [--check | --profile reader|planner]."""
 
 import argparse
 import asyncio
@@ -109,13 +109,24 @@ async def check_inventory(http: httpx2.AsyncClient, mcp: Client[StreamableHttpTr
         report("Read only", "REST 403   plan_restock hidden and direct MCP call denied")
 
 
-async def run(settings: Settings) -> None:
-    """Discover the API anonymously, then use one delegated token for REST and MCP."""
-    report("Stockroom", f"{settings.profile.title()}   FastAPI + MCP")
+async def run(settings: Settings, *, check: bool = False) -> None:
+    """Verify discovery anonymously and sign in only for a profile run."""
+    report("Stockroom", "Anonymous check" if check else f"{settings.profile.title()}   FastAPI + MCP")
     async with httpx2.AsyncClient(base_url=settings.origin, timeout=90, follow_redirects=False) as http:
-        (await http.get("/health")).raise_for_status()
+        health = (await http.get("/health")).raise_for_status()
+        if check:
+            if health.status_code != 200 or health.json() != {"status": "ok"}:
+                raise DemoError("Expected HTTP 200 and status ok from /health.")
+            report("Health", "200 on /health   status ok")
+            if (await http.get(f"/api/stock/{SKU}")).status_code != 401:
+                raise DemoError("Expected HTTP 401 for anonymous stock access.")
+            report("REST", f"401 on /api/stock/{SKU}")
         await discover(http, settings)
         report("Discovery", "401 on /mcp   resource, tenant and scopes matched")
+        if check:
+            report("Passed", "Anonymous REST and MCP checks")
+            return
+
         report("Entra ID", "Browser sign-in   authorization code + PKCE")
         # MSAL's loopback listener blocks until the browser returns or times out.
         token = await asyncio.to_thread(sign_in, settings)
@@ -130,21 +141,21 @@ async def run(settings: Settings) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(
-        prog="python -m client", description="Check Stockroom using a delegated access token."
-    )
-    parser.add_argument("--profile", choices=["reader", "planner"], default="reader")
+    parser = argparse.ArgumentParser(prog="python -m client", description="Check the Stockroom deployment.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="Check health, anonymous stock access and MCP discovery.")
+    mode.add_argument("--profile", choices=["reader", "planner"], default="reader", help="Sign in (default: reader).")
     args = parser.parse_args()
     # SDK errors and browser-launch warnings can contain URLs or personal data.
     logging.disable(logging.CRITICAL)
     try:
-        asyncio.run(run(load_settings(args.profile)))
+        asyncio.run(run(load_settings(args.profile), check=args.check))
     except DemoError as error:
         report("Stopped", str(error))
     except httpx2.HTTPStatusError as error:
         report("Stopped", f"HTTP {error.response.status_code}. Check deployment and permissions.")
     except KeyboardInterrupt:
-        report("Stopped", "Sign-in cancelled.")
+        report("Stopped", "Check cancelled." if args.check else "Sign-in cancelled.")
     except Exception:
         # The CLI is the final privacy boundary for exceptions from third-party SDKs.
         report("Stopped", "Check network access, Entra registration and the deployed API.")
