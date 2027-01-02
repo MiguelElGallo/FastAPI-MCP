@@ -45,6 +45,8 @@ def test_anonymous_mode_excludes_sign_in(monkeypatch: pytest.MonkeyPatch) -> Non
         (None, None, "Passed"),
         ("/health", httpx2.Response(202, json={"status": "ok"}), "Expected HTTP 200"),
         ("/health", httpx2.Response(200, json={"status": "private"}), "Expected HTTP 200"),
+        ("/health", httpx2.Response(200, html="<html>private</html>"), "Expected HTTP 200 and status ok from /health."),
+        ("/health", httpx2.Response(200, content=b"\xffprivate"), "Expected HTTP 200 and status ok from /health."),
         ("/api/stock/NB-01", httpx2.Response(200, text="private"), "Expected HTTP 401"),
         ("/mcp", httpx2.Response(401), "Unexpected MCP challenge"),
         ("/.well-known/oauth-protected-resource/mcp", httpx2.Response(200, json={}), "MCP metadata does not match"),

@@ -115,7 +115,11 @@ async def run(settings: Settings, *, check: bool = False) -> None:
     async with httpx2.AsyncClient(base_url=settings.origin, timeout=90, follow_redirects=False) as http:
         health = (await http.get("/health")).raise_for_status()
         if check:
-            if health.status_code != 200 or health.json() != {"status": "ok"}:
+            try:
+                healthy = health.status_code == 200 and health.json() == {"status": "ok"}
+            except ValueError:
+                healthy = False
+            if not healthy:
                 raise DemoError("Expected HTTP 200 and status ok from /health.")
             report("Health", "200 on /health   status ok")
             if (await http.get(f"/api/stock/{SKU}")).status_code != 401:
